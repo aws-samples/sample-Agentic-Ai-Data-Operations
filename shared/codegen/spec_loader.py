@@ -21,6 +21,7 @@ SPEC_TYPE_TO_SCHEMA = {
     "gold": "gold_spec.schema.json",
     "quality": "quality_spec.schema.json",
     "dag": "dag_spec.schema.json",
+    "ddl": "ddl_spec.schema.json",
     "manifest": "workload_manifest.schema.json",
     "run_context": "run_context.schema.json",
 }

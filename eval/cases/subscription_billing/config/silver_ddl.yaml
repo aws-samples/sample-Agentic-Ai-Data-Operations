@@ -1,0 +1,42 @@
+# EVAL FIXTURE: columns mirror the sample header; all STRING.
+schema_version: v1
+dataset_name: subscription_billing
+iceberg_database: subscription_billing_db
+tables:
+- name: silver_subscription_billing
+  zone: silver
+  columns:
+  - name: subscription_id
+    type: STRING
+  - name: customer_id
+    type: STRING
+  - name: customer_name
+    type: STRING
+  - name: customer_email
+    type: STRING
+  - name: customer_phone
+    type: STRING
+  - name: billing_zip
+    type: STRING
+  - name: card_last4
+    type: STRING
+  - name: plan_tier
+    type: STRING
+  - name: billing_currency
+    type: STRING
+  - name: mrr_amount
+    type: STRING
+  - name: discount_pct
+    type: STRING
+  - name: subscription_status
+    type: STRING
+  - name: region
+    type: STRING
+  - name: started_at
+    type: STRING
+  - name: cancelled_at
+    type: STRING
+  - name: cancel_reason
+    type: STRING
+  - name: updated_at
+    type: STRING

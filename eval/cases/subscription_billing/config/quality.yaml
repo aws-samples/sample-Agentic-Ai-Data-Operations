@@ -1,0 +1,26 @@
+dataset_name: subscription_billing
+schema_version: v1
+rules:
+  completeness:
+    - rule_id: comp_subscription_id
+      column: subscription_id
+      check_type: not_null
+      threshold: 1.0
+      severity: critical
+  uniqueness:
+    - rule_id: uniq_subscription_id
+      column: subscription_id
+      check_type: unique
+      threshold: 1.0
+      severity: critical
+quality_gates:
+  bronze_to_silver:
+    overall_score: 0.80
+    critical_failures: 0
+    action_on_failure: block
+  silver_to_gold:
+    overall_score: 0.95
+    critical_failures: 0
+    action_on_failure: block
+anomaly_detection:
+  enabled: false

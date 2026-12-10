@@ -29,3 +29,11 @@ env/
 
 # Cedar gate decision log (local, per machine)
 logs/cedar_decisions.jsonl
+
+# Eval harness outputs (baseline.json stays tracked)
+eval/results/
+workloads/eval_*/
+
+# Per-session hook/conversation logs (local, per machine)
+logs/conversation_events.jsonl
+logs/hook_blocks.jsonl

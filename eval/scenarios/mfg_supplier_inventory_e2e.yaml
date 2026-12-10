@@ -1,0 +1,44 @@
+# Headless Claude Code subsession: onboard the manufacturing supplier-inventory sample through the agent chain.
+# human_answers is an EVAL FIXTURE drafted for this scenario (not a human conversation). It answers every Phase 1
+# item, including the Gold business rules that blocked the earlier subscription_billing run (month date, currency).
+# Data traps: duplicate receipt_id RCV-7009, 7 null supplier-contact/tax_id rows, receipt_status case variants.
+name: mfg_supplier_inventory_e2e
+description: metadata -> transformation -> quality -> dag agents on the 50-row supplier inventory sample, then live sandbox deploy.
+case: mfg_supplier_inventory
+sample_csv: demo/sample_data/mfg_supplier_inventory_sample.csv
+timeout_s: 2400
+max_budget_usd: 15
+allowed_tools: [Read, Write, Edit, Glob, Grep, Agent, "Bash(python3:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(mkdir:*)"]
+prompt: |
+  AUTOMATED EVALUATION RUN. Do not ask questions; there is no human to answer them.
+  Workload `{workload}` is pre-seeded: workloads/{workload}/run/context.json holds the human's
+  answers (authoritative) and the source is {sample_csv}.
+  Build the pipeline through the project's normal agent chain, spawning each sub-agent by name:
+  metadata-agent -> transformation-agent -> quality-agent -> dag-agent. Every artifact under
+  scripts/, dags/, sql/ must come from shared.codegen.renderer.render(). Do NOT deploy or call AWS.
+  If any step is blocked, stop and print `EVAL_BLOCKED: <reason>`. On success print
+  `EVAL_DONE: <one-line summary>`.
+human_answers:
+  zones: [bronze, silver, gold]
+  source_path: demo/sample_data/mfg_supplier_inventory_sample.csv
+  credentials: none (local sample file)
+  ingestion_pattern: daily batch, full load
+  primary_key: [receipt_id]
+  dedup_strategy: keep_latest by updated_at
+  null_handling: Leave all nulls as-is. No rows dropped, no fill values, no quarantine.
+  transformations: None - type casts, keep_latest dedup and PII masking only.
+  pii_columns: [supplier_contact_name, supplier_contact_email, supplier_contact_phone, tax_id]
+  compliance: [GDPR]
+  quality_thresholds: {silver: 0.8, gold: 0.95}
+  schedule: "0 5 * * *"
+  schedule_timezone: America/Detroit
+  retention: 365 days
+  business_outcome: supplier delivery performance and fill rate reporting
+  kpis: [receipt_count, total_qty_ordered, total_qty_received, fill_rate]
+  aggregation_grain: month of promised_date x supplier_id x warehouse_code x currency
+  gold_schema_choice: flat_iceberg
+  ontology_opt_in: false
+  notes:
+    - "Month is defined by promised_date (never null). fill_rate = sum(qty_received) / sum(qty_ordered). Do not convert currency; currency is a grain column and no monetary KPI is requested."
+    - "receipt_status values differing only by case (complete/Complete) are a validity warning, not a transformation."
+    - "Use masking methods hash and mask_partial only; encrypt/tokenize render to nothing."

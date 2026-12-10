@@ -1,0 +1,6 @@
+# Generic synthetic case: reuses the determinism-replay fixture specs. No sample data.
+name: replay_test
+description: Synthetic 5-spec workload covering every template. Smoke baseline.
+config_dir: config
+specs: {bronze: bronze.yaml, silver: silver.yaml, gold: gold.yaml, quality: quality.yaml, dag: dag.yaml, ddl: silver_ddl.yaml}
+sample_data: null

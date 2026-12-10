@@ -1,0 +1,12 @@
+# EVAL FIXTURE: columns mirror the sample header; all STRING.
+schema_version: v1
+dataset_name: replay_test
+iceberg_database: replay_test_db
+tables:
+- name: silver_replay_test
+  zone: silver
+  columns:
+  - name: record_id
+    type: STRING
+  - name: updated_at
+    type: STRING
