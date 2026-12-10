@@ -1,0 +1,28 @@
+{
+  "replay_test": {
+    "stage_pass_rate": 1.0,
+    "stage_runtime_ms": {
+      "codegen": 34.2,
+      "contracts": 6.1,
+      "deploy_live": 0.0,
+      "deploy_plan": 1.9,
+      "determinism": 60.5,
+      "drift": 65.2,
+      "sample_data": 0.0,
+      "static": 6.6
+    }
+  },
+  "subscription_billing": {
+    "stage_pass_rate": 1.0,
+    "stage_runtime_ms": {
+      "codegen": 27.9,
+      "contracts": 5.1,
+      "deploy_live": 0.0,
+      "deploy_plan": 2.1,
+      "determinism": 64.0,
+      "drift": 75.0,
+      "sample_data": 0.3,
+      "static": 8.5
+    }
+  }
+}

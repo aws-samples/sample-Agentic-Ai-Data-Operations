@@ -1,0 +1,20 @@
+# EVAL FIXTURE. Specs mirror the human answers recorded in
+# workloads/subscription_billing/run/context.json (PK, keep_latest, nulls as-is,
+# GDPR PII list, thresholds 0.80/0.95, cron 0 3 * * * America/Los_Angeles).
+# These are test inputs for the eval harness, not workload configuration.
+name: subscription_billing
+description: 10-row subscription billing sample with a planted duplicate (SUB-1004), empty values and 5 PII columns.
+config_dir: config
+specs: {bronze: bronze.yaml, silver: silver.yaml, gold: gold.yaml, quality: quality.yaml, dag: dag.yaml, ddl: silver_ddl.yaml}
+sample_data: sample.csv
+sample:
+  primary_key: [subscription_id]
+  order_by: updated_at
+  pii_columns: [customer_name, customer_email, customer_phone, billing_zip, card_last4]
+  expect:
+    rows_in: 10
+    rows_after_dedup: 9
+    duplicate_keys: 1
+    # Gold KPI cross-check, computed from the CSV by the reference model
+    active_subscriptions: 5
+    total_mrr_usd_active: 3338.0

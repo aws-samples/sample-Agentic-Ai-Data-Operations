@@ -1,0 +1,24 @@
+dataset_name: subscription_billing
+schema_version: v1
+source_table: glue_catalog.subscription_billing_db.silver_subscription_billing
+schema_type: flat_iceberg
+grain:
+  dimensions:
+    - plan_tier
+    - region
+  temporal: monthly
+measures:
+  - name: total_mrr
+    source_column: mrr_amount
+    aggregation: sum
+  - name: active_subscriptions
+    source_column: subscription_id
+    aggregation: count
+    filter: "subscription_status = 'ACTIVE'"
+  - name: avg_discount_pct
+    source_column: discount_pct
+    aggregation: avg
+quality_threshold: 0.95
+iceberg_database: subscription_billing_db
+iceberg_table: gold_subscription_billing
+iceberg_partition_spec: []

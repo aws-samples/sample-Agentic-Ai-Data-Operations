@@ -6,6 +6,8 @@ Every phase and numbered step announces itself with an ASCII block built by
 
 - Default banner + summary → `stage_block(title, lines)`
 - Auto-discovered findings → `discovery_block(title, findings)`
+- ADOP logo (print ONCE, first thing in a run, before PHASE 0) → `title_banner()`
+- Phase progress (print at the START of every phase 0-5) → `phase_tracker(current, workload)`
 - Gates and checklists (e.g. Step 5.9's 7 checks) → `checklist_block(title, [(passed, name)])`
 - Ontology entities → `entity_block(entities)`
 - Q&A → `exchange_block(...)`, already emitted by `AgentTracer.log_exchange`

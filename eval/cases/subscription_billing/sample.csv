@@ -1,0 +1,11 @@
+subscription_id,customer_id,customer_name,customer_email,customer_phone,billing_zip,card_last4,plan_tier,billing_currency,mrr_amount,discount_pct,subscription_status,region,started_at,cancelled_at,cancel_reason,updated_at
+SUB-1001,CUST-8801,Avery Lindqvist,avery.lindqvist@example.com,+1-206-555-0142,98104,4291,PRO,USD,89.00,10.0,ACTIVE,us-west,2025-01-14,,,2026-08-31T04:15:00Z
+SUB-1002,CUST-8802,Rune Okonkwo,rune.okonkwo@example.com,+44-20-7946-0318,EC1A,7734,BUSINESS,GBP,349.00,,ACTIVE,eu-west,2024-11-02,,,2026-08-31T04:15:00Z
+SUB-1003,CUST-8803,Marisol Ferreira,marisol.ferreira@example.com,+1-312-555-0177,60611,1180,FREE,USD,0.00,,TRIAL,us-east,2026-08-19,,,2026-08-31T04:15:00Z
+SUB-1004,CUST-8804,Nikhil Varughese,nikhil.varughese@example.com,+1-415-555-0263,94107,6052,PRO,USD,89.00,25.0,ACTIVE,us-west,2025-06-08,,,2026-07-12T09:02:00Z
+SUB-1004,CUST-8804,Nikhil Varughese,nikhil.varughese@example.com,+1-415-555-0263,94107,6052,BUSINESS,USD,349.00,25.0,ACTIVE,us-west,2025-06-08,,,2026-08-30T17:41:00Z
+SUB-1005,CUST-8805,Thandeka Mbeki,thandeka.mbeki@example.com,+27-11-555-0194,2196,9317,ENTERPRISE,USD,1450.00,15.0,ACTIVE,af-south,2024-03-21,,,2026-08-31T04:15:00Z
+SUB-1006,CUST-8806,Joaquin Restrepo,joaquin.restrepo@example.com,+34-91-555-0221,28013,2846,PRO,EUR,82.00,,CANCELLED,eu-west,2025-02-17,2026-06-30,price,2026-06-30T22:08:00Z
+SUB-1007,CUST-8807,Wren Adeyemi,wren.adeyemi@example.com,+1-617-555-0109,02116,5573,BUSINESS,USD,349.00,5.0,PAUSED,us-east,2025-09-30,,,2026-08-04T11:27:00Z
+SUB-1008,CUST-8808,Ingrid Halvorsen,ingrid.halvorsen@example.com,+47-22-555-0166,0150,8409,FREE,EUR,0.00,,CANCELLED,eu-north,2026-04-11,2026-05-09,trial ended,2026-05-09T06:50:00Z
+SUB-1009,CUST-8809,Kaito Nishimura,kaito.nishimura@example.com,+81-3-5555-0138,150-0002,3928,ENTERPRISE,USD,1450.00,20.0,ACTIVE,ap-northeast,2023-12-05,,,2026-08-31T04:15:00Z

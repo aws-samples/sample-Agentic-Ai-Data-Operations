@@ -1,6 +1,6 @@
 ---
 name: dag-agent
-description: Builds the DAG spec and renders the workload's Airflow DAG via the deterministic codegen renderer. Spawned by the Data Onboarding Agent at Step 4.5. Produces dags/{workload}_dag.py plus unit and integration tests.
+description: Builds the DAG spec and renders the workload's Airflow DAG via the deterministic codegen renderer. Spawned by the Data Onboarding Agent at Step 4.5. Produces config/schedule.yaml (the DAG spec), dags/{workload}_dag.py plus unit and integration tests.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -33,7 +33,8 @@ silently-invented timezone shifts every downstream run and is a Phase 1 gate vio
 
 ## Deterministic codegen
 
-1. Build the DAG spec; it validates against `contracts/v1/dag_spec.schema.json`
+1. Build the DAG spec and write it to `workloads/{name}/config/schedule.yaml` (the name
+   `resume_writer` and the YAML config validator read; do not use `dag_spec.*`); it validates against `contracts/v1/dag_spec.schema.json`
    (required: `dataset_name`, `schema_version`, `schedule`, `tasks`; optional: `dag_id`,
    `retries`, `failure_handling`, `sla`, `tags`).
 2. `load_spec(path, "dag")` → `(spec, spec_hash)`.

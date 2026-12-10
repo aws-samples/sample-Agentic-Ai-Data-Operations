@@ -432,6 +432,8 @@ Upload the rendered scripts, then create or update one job per script.
 
 Every job uses `{workload}-glue-service-role` and the job names passed to Step 5.3a.
 
+**Ship `shared.*` with every job.** Rendered scripts import `shared.utils.structured_logger` and friends, which a Glue worker does not have (the job fails with `ModuleNotFoundError: No module named 'shared'`). Build the zip with `python3 -m shared.utils.glue_packaging workloads/{name} -o shared.zip`, upload it next to the scripts, and set `--extra-py-files s3://{bucket}/{prefix}/shared.zip` in the job's `DefaultArguments`.
+
 ### Step 5.8b: MWAA DAG Deploy
 
 | Operation | MCP Tool | Fallback | Status |

@@ -1,0 +1,36 @@
+# Headless Claude Code subsession: onboard the sample dataset through the agent chain.
+# human_answers is an EVAL FIXTURE (mirrors the answers recorded for workloads/subscription_billing);
+# the runner seeds it into run/context.json because a headless session has no AskUserQuestion.
+name: subscription_billing_e2e
+description: metadata -> transformation -> quality -> dag agents on the 10-row billing sample, no AWS.
+case: subscription_billing
+timeout_s: 1800
+max_budget_usd: 15
+allowed_tools: [Read, Write, Edit, Glob, Grep, Agent, "Bash(python3:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(mkdir:*)"]
+prompt: |
+  AUTOMATED EVALUATION RUN. Do not ask questions; there is no human to answer them.
+  Workload `{workload}` is pre-seeded: workloads/{workload}/run/context.json holds the human's
+  answers (authoritative) and the source is {sample_csv}.
+  Build the pipeline through the project's normal agent chain, spawning each sub-agent by name:
+  metadata-agent -> transformation-agent -> quality-agent -> dag-agent. Every artifact under
+  scripts/, dags/, sql/ must come from shared.codegen.renderer.render(). Do NOT deploy or call AWS.
+  If any step is blocked, stop and print `EVAL_BLOCKED: <reason>`. On success print
+  `EVAL_DONE: <one-line summary>`.
+human_answers:
+  zones: [bronze, silver, gold]
+  primary_key: [subscription_id]
+  dedup_strategy: keep_latest by updated_at
+  null_handling: Leave all nulls as-is. No rows dropped, no fill values, no quarantine.
+  transformations: None - type casts, keep_latest dedup and PII masking only.
+  pii_columns: [customer_name, customer_email, customer_phone, billing_zip, card_last4]
+  compliance: [GDPR]
+  quality_thresholds: {silver: 0.8, gold: 0.95}
+  schedule: "0 3 * * *"
+  schedule_timezone: America/Los_Angeles
+  retention: 365 days
+  gold_schema_choice: flat_iceberg
+  ontology_opt_in: false
+  notes:
+    - "Gold grain monthly x plan_tier x region. KPIs total MRR, active count, avg discount."
+    - "Month is defined by started_at (cohort month). Do not convert currency: billing_currency is a grain column, so MRR is summed per currency. A subscription is active when subscription_status = ACTIVE." 
+    - "Use masking methods hash and mask_partial only; encrypt/tokenize render to nothing."

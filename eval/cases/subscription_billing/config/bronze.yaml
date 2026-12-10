@@ -1,0 +1,11 @@
+dataset_name: subscription_billing
+schema_version: v1
+source_path: s3://eval-sandbox-bucket/subscription_billing/
+source_format: csv
+landing_zone: s3://eval-sandbox-bucket/subscription_billing/bronze/
+partition_keys: []
+compression: snappy
+format_options:
+  header: true
+  delimiter: ","
+ingestion_mode: full_load

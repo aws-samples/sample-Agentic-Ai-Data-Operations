@@ -108,3 +108,64 @@ def checklist_block(title: str, items: list[tuple[bool, str]]) -> str:
         mark = "x" if done else " "
         lines.append(f"[{mark}] {text}")
     return _box(title, lines)
+
+
+PHASES = [
+    (0, "Health Check", "checking tools and connections"),
+    (1, "Discovery", "your answers drive every rule"),
+    (2, "Dedup / Validate", "overlap and connectivity"),
+    (3, "Profile", "sampling your data"),
+    (4, "Build", "agents build, tests gate steps"),
+    (5, "Deploy", "ship, verify, then go live"),
+]
+
+
+def phase_tracker(current: int, workload: str = "", note: str = "") -> str:
+    """Progress banner: which phase is running, which are done. Pure ASCII, width 70."""
+    if not any(n == current for n, _, _ in PHASES):
+        raise ValueError(f"unknown phase {current}; expected 0-{PHASES[-1][0]}")
+    last = PHASES[-1][0]
+    barw = 30
+    filled = round(barw * current / last)
+    pct = round(100 * current / last)
+    title = f"PHASE {current} OF {last} - {dict((n, t) for n, t, _ in PHASES)[current].upper()}"
+    if workload:
+        title += f"  [{workload}]"
+    lines = [f"[{'#' * filled}{'-' * (barw - filled)}] {pct:3d}%", ""]
+    for n, name, blurb in PHASES:
+        mark = "[x]" if n < current else "[>]" if n == current else "[ ]"
+        tail = f"  <-- {blurb}" if n == current else ""
+        lines.append(f"{mark} {n}  {name}{tail}")
+    if note:
+        lines += ["", f"* {note}"]
+    return _box(title, lines)
+
+
+_LOGO = [
+    "  ###    ####     ###    ####  ",
+    " #   #   #   #   #   #   #   # ",
+    " #####   #   #   #   #   ####  ",
+    " #   #   #   #   #   #   #     ",
+    " #   #   ####     ###    #     ",
+]
+
+
+def title_banner(subtitle: str = "Agentic Data Onboarding System") -> str:
+    """ADOP logo, shown once at the very start of a run (before PHASE 0)."""
+    border = "+" + "-" * (MAX_WIDTH - 2) + "+"
+    inner = MAX_WIDTH - 2
+    rows = [border, "|" + " " * inner + "|"]
+    rows += ["|" + line.center(inner) + "|" for line in _LOGO]
+    rows += ["|" + " " * inner + "|", "|" + subtitle.center(inner) + "|",
+             "|" + "Bronze -> Silver -> Gold".center(inner) + "|", border]
+    return "\n".join(rows)
+
+
+if __name__ == "__main__":
+    import sys
+
+    if sys.argv[1:] == ["title"]:
+        raise SystemExit(print(title_banner()))
+
+    for p in (sys.argv[1:] or [str(n) for n, _, _ in PHASES]):
+        print(phase_tracker(int(p)))
