@@ -31,6 +31,8 @@ actually is, and if it does not map cleanly onto an allowed value, return
 `status: "blocked"` with the question in `blocking_issues` instead of picking a default.
 See the translation table in `.claude/rules/11-shared-run-context.md`.
 
+> **Skills brief:** if `run/skills_brief_<this-agent>.md` exists, read it after `run/context.json`. It is advisory; ADOP rules win.
+
 ## Boundaries
 
 - You have **no MCP access**. Do NOT attempt AWS operations. Generate specs, configs and

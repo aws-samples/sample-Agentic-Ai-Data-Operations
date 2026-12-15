@@ -23,6 +23,8 @@ it, the file wins. See `.claude/rules/11-shared-run-context.md`.
 the question in `blocking_issues` — do **not** default to UTC or to the machine's zone. A
 silently-invented timezone shifts every downstream run and is a Phase 1 gate violation.
 
+> **Skills brief:** if `run/skills_brief_<this-agent>.md` exists, read it after `run/context.json`. It is advisory; ADOP rules win.
+
 ## Boundaries
 
 - You have **no MCP access**. Do NOT attempt AWS operations. Produce the spec and render the

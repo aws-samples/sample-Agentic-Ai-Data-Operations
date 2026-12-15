@@ -1,0 +1,250 @@
+# tool-registry/skills.yaml
+# Allowlist + routing for external skills. Single source of truth for which skills ADOP may vendor and when it selects them.
+# Rules (enforced by scripts/sync_skills.py --check and shared/tests/unit/test_stack_resolver.py):
+#   * at most limits.max_skills entries; each file <= limits.max_file_bytes; only SKILL.md paths; no .mcp.json/plugins/scripts
+#   * a skill that needs an MCP server declares requires_mcp and is NEVER auto-activated (human approval required)
+#   * 'when' reads CONFIRMED human answers only (see shared/skills/stack_resolver.py), never data profiling
+version: 1
+limits: {max_skills: 20, max_file_bytes: 20000, max_brief_tokens: 6000}
+sources:
+  aws-toolkit: {repo: aws/agent-toolkit-for-aws, commit: c623b224a922885eb27a26afb11d836fd138a844, license: Apache-2.0}
+  iceberg-optimizer: {repo: itamarwe/iceberg-optimizer-skill, commit: 0405bda66ecff517ee3193481159d05af9c48be7, license: Apache-2.0}
+# Not vendored on purpose: amazon-dynamodb (SKILL.md 143 KB), aws-observability (51 KB) exceed max_file_bytes;
+# aws-startup-advisor, DevSecOps/pentest skills, rules/aws-starter-rules.md, plugins, MCP configs are out of scope.
+skills:
+  - id: aws-iam
+    source: aws-toolkit
+    path: skills/core-skills/aws-iam/SKILL.md
+    consumers:
+    - main
+    - iac-agent
+    phase:
+    - 5
+    when: &id001
+      always: true
+    why: IAM roles, least privilege, confused-deputy conditions
+  - id: securing-s3-buckets
+    source: aws-toolkit
+    path: skills/specialized-skills/storage-skills/securing-s3-buckets/SKILL.md
+    consumers:
+    - main
+    phase:
+    - 5
+    when: *id001
+    why: Bucket encryption and policy safety (Bronze/Silver/Gold zones live in S3)
+  - id: creating-data-lake-table
+    source: aws-toolkit
+    path: skills/specialized-skills/storage-skills/creating-data-lake-table/SKILL.md
+    consumers:
+    - transformation-agent
+    - main
+    phase:
+    - 4
+    - 5
+    when: *id001
+    why: Iceberg table creation, partitioning, catalog registration
+  - id: managing-glue-jobs
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/managing-glue-jobs/SKILL.md
+    consumers:
+    - transformation-agent
+    - main
+    phase:
+    - 4
+    - 5
+    when: *id001
+    why: Glue job configuration and safe upgrades
+  - id: querying-data-lake
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/querying-data-lake/SKILL.md
+    consumers:
+    - main
+    phase:
+    - 5
+    when: *id001
+    why: Athena verification queries with destructive-statement confirmation
+  - id: authoring-mwaa-workflow
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/authoring-mwaa-workflow/SKILL.md
+    consumers:
+    - dag-agent
+    - main
+    phase:
+    - 4
+    - 5
+    when: *id001
+    why: MWAA/Airflow DAG authoring patterns (orchestrator is MWAA)
+  - id: testing-mwaa-workflow
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/testing-mwaa-workflow/SKILL.md
+    consumers:
+    - dag-agent
+    - main
+    phase:
+    - 4
+    - 5
+    when: *id001
+    why: Trigger and monitor MWAA runs
+  - id: debugging-mwaa-workflow
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/debugging-mwaa-workflow/SKILL.md
+    consumers:
+    - main
+    phase:
+    - 5
+    when:
+      event: dag_failed
+    why: Root-cause a failed MWAA run
+  - id: troubleshoot-spark-job
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/troubleshoot-spark-job/SKILL.md
+    consumers:
+    - main
+    phase:
+    - 5
+    when:
+      event: glue_run_failed
+    why: Diagnose a failed or slow Glue Spark job
+    requires_mcp:
+    - spark-troubleshooting
+  - id: aws-cdk
+    source: aws-toolkit
+    path: skills/core-skills/aws-cdk/SKILL.md
+    consumers:
+    - iac-agent
+    phase:
+    - 4
+    when:
+      field: iac_frameworks
+      intersects:
+      - cdk_python
+      - cdk_typescript
+    why: CDK IaC requested
+  - id: aws-cloudformation
+    source: aws-toolkit
+    path: skills/core-skills/aws-cloudformation/SKILL.md
+    consumers:
+    - iac-agent
+    phase:
+    - 4
+    when:
+      field: iac_frameworks
+      intersects:
+      - cloudformation
+    why: CloudFormation IaC requested
+  - id: managing-amazon-kinesis-data-streams
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/SKILL.md
+    consumers:
+    - metadata-agent
+    - transformation-agent
+    phase:
+    - 3
+    - 4
+    when:
+      field: source_kind
+      in:
+      - kinesis
+    why: Kinesis source
+  - id: managing-amazon-msk
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/managing-amazon-msk/SKILL.md
+    consumers:
+    - metadata-agent
+    - transformation-agent
+    phase:
+    - 3
+    - 4
+    when:
+      field: source_kind
+      in:
+      - kafka
+    why: Kafka/MSK source
+  - id: exporting-rds-to-s3
+    source: aws-toolkit
+    path: skills/specialized-skills/database-skills/exporting-rds-to-s3/SKILL.md
+    consumers:
+    - metadata-agent
+    phase:
+    - 3
+    when:
+      field: source_kind
+      in:
+      - jdbc
+    why: JDBC/RDS source
+  - id: connecting-to-data-source
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/connecting-to-data-source/SKILL.md
+    consumers:
+    - metadata-agent
+    phase:
+    - 3
+    when:
+      field: source_kind
+      in:
+      - jdbc
+    why: Glue connection to a JDBC source
+  - id: ingesting-into-data-lake
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/ingesting-into-data-lake/SKILL.md
+    consumers:
+    - metadata-agent
+    - transformation-agent
+    phase:
+    - 3
+    - 4
+    when:
+      field: source_kind
+      in:
+      - jdbc
+    why: Ingest from a database into the lake
+  - id: redshift-guide
+    source: aws-toolkit
+    path: skills/specialized-skills/analytics-skills/redshift-guide/SKILL.md
+    consumers:
+    - transformation-agent
+    - main
+    phase:
+    - 4
+    - 5
+    when:
+      field: gold_schema_choice
+      in:
+      - redshift
+    why: Redshift Gold target (not PostgreSQL)
+  - id: creating-secrets-using-best-practices
+    source: aws-toolkit
+    path: skills/specialized-skills/security-and-identity-skills/creating-secrets-using-best-practices/SKILL.md
+    consumers:
+    - main
+    phase:
+    - 5
+    when:
+      field: credentials_kind
+      in:
+      - secrets_manager
+    why: Credentials are stored in Secrets Manager
+  - id: setting-up-cloudtrail-multi-region
+    source: aws-toolkit
+    path: skills/specialized-skills/operations-skills/setting-up-cloudtrail-multi-region/SKILL.md
+    consumers:
+    - main
+    phase:
+    - 5
+    when:
+      field: compliance
+      intersects:
+      - SOX
+      - HIPAA
+    why: Audit trail required by the chosen regulation
+  - id: iceberg-optimizer
+    source: iceberg-optimizer
+    path: skills/iceberg-optimizer/SKILL.md
+    consumers:
+    - transformation-agent
+    - main
+    phase:
+    - 4
+    when: *id001
+    why: Iceberg layout and maintenance decisions (third-party; review before enabling)
+    enabled: false

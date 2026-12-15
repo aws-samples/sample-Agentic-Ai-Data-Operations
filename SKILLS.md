@@ -151,7 +151,14 @@ Run context is **a file, not a prompt block**. Sub-agents get a fresh context wi
 retyped prompt is a paraphrase — the file is the source of truth.
 
 The orchestrator writes `workloads/{name}/run/context.json` **once at the end of Phase 2**,
-validated against `contracts/v1/run_context.schema.json`, then treats it as read-only:
+validated against `contracts/v1/run_context.schema.json`, then treats it as read-only.
+
+**Step 2.9 - Skills by stack (just before writing it):** run `shared.skills.stack_resolver.resolve(human_answers, source_type)`,
+show the selected skills + reason per skill (ASCII block), let the human confirm or remove entries, store the result as
+`selected_skills`, append a `skills_selected` decision, and write `run/skills_brief_<agent>.md` via `briefs()`. Routing table:
+`TOOL_ROUTING.md` Step 6. Only the allowlisted subset in `tool-registry/skills.yaml` is ever used; no MCP is registered.
+
+The file is then read-only:
 
 ```json
 {

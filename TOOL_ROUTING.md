@@ -559,6 +559,28 @@ from airflow.providers.amazon.aws.sensors.s3 import S3KeySensor
 from airflow.providers.amazon.aws.operators.sns import SnsPublishOperator
 ```
 
+## Step 6 — Skills by Stack (end of Phase 2, after discovery)
+
+Source of truth: `tool-registry/skills.yaml` (allowlist, max 20, pinned commits). Resolver: `shared/skills/stack_resolver.py`.
+It reads only CONFIRMED answers (`gold_schema_choice`, `iac_target_frameworks`, `compliance`, `credentials`, source profile
+`type`) — never column names or profiling. The orchestrator shows the selection + reason per skill, the human confirms,
+then `selected_skills` is stored in `run/context.json` and one `run/skills_brief_<agent>.md` is written per consumer.
+
+| Stack fact | Skills selected |
+|---|---|
+| any AWS deploy | `aws-iam`, `securing-s3-buckets`, `creating-data-lake-table`, `managing-glue-jobs`, `querying-data-lake`, `authoring-mwaa-workflow`, `testing-mwaa-workflow` |
+| source `jdbc` | `exporting-rds-to-s3`, `connecting-to-data-source`, `ingesting-into-data-lake` |
+| source `kafka` / `kinesis` | `managing-amazon-msk` / `managing-amazon-kinesis-data-streams` |
+| `iac_target_frameworks` cdk_* / cloudformation | `aws-cdk` / `aws-cloudformation` |
+| compliance SOX or HIPAA | `setting-up-cloudtrail-multi-region` |
+| credentials in Secrets Manager | `creating-secrets-using-best-practices` |
+| event: DAG run failed / Glue run failed | `debugging-mwaa-workflow` / `troubleshoot-spark-job` (needs MCP, inactive until approved) |
+
+Rules: skills shape specs and checks, never free-form code; ADOP rules (human gate, codegen, Cedar, MCP_GUARDRAILS) win.
+No toolkit MCP server is registered by this step. Refresh with `python3 scripts/sync_skills.py`; verify with `--check`.
+
+---
+
 ---
 
 *For per-phase runtime guardrails → [MCP_GUARDRAILS.md](./MCP_GUARDRAILS.md)*

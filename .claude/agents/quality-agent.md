@@ -19,6 +19,8 @@ answers. Use them verbatim. Never derive a threshold from the observed data dist
 The Transformation Agent (Step 4.3) may be running in parallel and reads the same
 `null_handling` value — you need no coordination with it, because you both read the file.
 
+> **Skills brief:** if `run/skills_brief_<this-agent>.md` exists, read it after `run/context.json`. It is advisory; ADOP rules win.
+
 ## Boundaries
 
 - You have **no MCP access**. Do NOT attempt AWS operations. Generate specs, configs and
