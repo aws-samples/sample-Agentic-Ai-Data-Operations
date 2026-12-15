@@ -14,6 +14,8 @@ Read `workloads/{workload_name}/run/context.json` and `run/decisions.jsonl`. The
 `human_answers` object is **authoritative** — if a value in your task prompt disagrees with
 it, the file wins. See `.claude/rules/11-shared-run-context.md`.
 
+> **Skills brief:** if `run/skills_brief_<this-agent>.md` exists, read it after `run/context.json`. It is advisory; ADOP rules win.
+
 ## Boundaries
 
 - You have **no MCP access**. Do NOT attempt AWS operations (S3 uploads, Glue API calls,

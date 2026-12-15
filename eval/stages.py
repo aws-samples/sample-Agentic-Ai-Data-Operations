@@ -337,6 +337,31 @@ EXPECTED_WORKLOAD_FILES = [
 ]
 
 
+def stage_skills_resolution(case: Case, res: StageResult) -> None:
+    """Skills-by-stack: registry limits hold, vendored files match the lock, every scenario fixture resolves
+    deterministically to vendored skills and builds size-capped briefs. Offline; no AWS, no LLM."""
+    import subprocess
+    import sys
+    from shared.skills.stack_resolver import briefs, resolve
+    chk = subprocess.run([sys.executable, "scripts/sync_skills.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    if chk.returncode:
+        res.fail("skills_drift", chk.stdout.strip()[:300])
+        return
+    n = 0
+    for f in sorted((ROOT / "eval/scenarios").glob("*.yaml")):
+        ha = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("human_answers") or {}
+        a, b = resolve(ha, "csv"), resolve(ha, "csv")
+        if a != b:
+            res.fail("skills_nondeterministic", f.name)
+        missing = [s["id"] for s in a["selected"] if s["active"] and not (ROOT / "skills/aws" / s["id"] / "SKILL.md").exists()]
+        if missing:
+            res.fail("skill_not_vendored", f"{f.name}: {missing}")
+        if any(len(x) > 6000 * 4 + 2000 for x in briefs(a, ROOT).values()):
+            res.fail("brief_too_large", f.name)
+        n += 1
+    res.kpis.update({"skill_fixtures": n})
+
+
 def stage_agent_flow(workload: Path, events_file: Path | None, res: StageResult) -> None:
     """Grade what the sub-agents left behind in a real workload directory."""
     if not workload.is_dir():

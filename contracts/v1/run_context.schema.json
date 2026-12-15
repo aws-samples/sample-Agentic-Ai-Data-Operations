@@ -46,23 +46,52 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "organization": { "type": "string", "minLength": 1 },
-        "domain": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,60}$" },
-        "project": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,60}$" }
+        "organization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,60}$"
+        },
+        "project": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,60}$"
+        }
       },
       "description": "Optional policy scope used to resolve organization, domain, and project zone contracts."
     },
     "effective_contract": {
       "type": "object",
-      "required": ["effective_hash", "organization_version"],
+      "required": [
+        "effective_hash",
+        "organization_version"
+      ],
       "additionalProperties": false,
       "properties": {
-        "effective_hash": { "$ref": "#/$defs/short_hash" },
-        "organization_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-        "domain_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-        "project_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-        "source_contract_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-        "target_contract_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+        "effective_hash": {
+          "$ref": "#/$defs/short_hash"
+        },
+        "organization_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "domain_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "project_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "source_contract_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "target_contract_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        }
       },
       "description": "Resolved contract evidence captured by the orchestrator. Missing for legacy runs during gradual migration."
     },
@@ -75,25 +104,42 @@
     },
     "timestamp_mode": {
       "type": "string",
-      "enum": ["fixed"],
-      "description": "Only 'fixed' is valid — wall-clock timestamps break determinism"
+      "enum": [
+        "fixed"
+      ],
+      "description": "Only 'fixed' is valid \u2014 wall-clock timestamps break determinism"
     },
     "human_answers": {
       "type": "object",
       "description": "Phase 1 gate answers, recorded verbatim as the human stated them. Authoritative: a sub-agent MUST prefer these over any value interpolated into its prompt.",
-      "required": ["zones", "recorded_at"],
+      "required": [
+        "zones",
+        "recorded_at"
+      ],
       "additionalProperties": false,
       "properties": {
         "zones": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "enum": ["bronze", "silver", "gold"] }
+          "items": {
+            "type": "string",
+            "enum": [
+              "bronze",
+              "silver",
+              "gold"
+            ]
+          }
         },
-        "recorded_at": { "type": "string", "format": "date-time" },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
         "primary_key": {
           "type": "array",
-          "items": { "type": "string" },
-          "description": "Columns the human named as the PK — never inferred"
+          "items": {
+            "type": "string"
+          },
+          "description": "Columns the human named as the PK \u2014 never inferred"
         },
         "dedup_strategy": {
           "type": "string",
@@ -109,16 +155,32 @@
         },
         "pii_columns": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Confirmed by the human, not inferred from column names"
         },
         "compliance": {
           "type": "array",
-          "items": { "type": "string", "enum": ["GDPR", "CCPA", "HIPAA", "SOX", "PCI", "none"] }
+          "items": {
+            "type": "string",
+            "enum": [
+              "GDPR",
+              "CCPA",
+              "HIPAA",
+              "SOX",
+              "PCI",
+              "none"
+            ]
+          }
         },
         "quality_thresholds": {
           "type": "object",
-          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
           "description": "Per-zone or per-dimension thresholds as stated by the human"
         },
         "schedule": {
@@ -127,7 +189,7 @@
         },
         "schedule_timezone": {
           "type": "string",
-          "description": "IANA timezone for the schedule, stated by the human. dag_spec.schedule.timezone is required, so without this the DAG agent would have to invent one — ask instead."
+          "description": "IANA timezone for the schedule, stated by the human. dag_spec.schedule.timezone is required, so without this the DAG agent would have to invent one \u2014 ask instead."
         },
         "source_path": {
           "type": "string",
@@ -141,14 +203,18 @@
           "type": "string",
           "description": "Bronze ingestion pattern, explicitly confirmed by the human."
         },
-        "retention": { "type": "string" },
+        "retention": {
+          "type": "string"
+        },
         "business_outcome": {
           "type": "string",
           "description": "Gold business outcome, explicitly confirmed by the human."
         },
         "kpis": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Gold KPIs, explicitly confirmed by the human."
         },
         "aggregation_grain": {
@@ -157,16 +223,29 @@
         },
         "gold_schema_choice": {
           "type": "string",
-          "enum": ["star_schema", "flat_iceberg", "iceberg_dynamodb"]
+          "enum": [
+            "star_schema",
+            "flat_iceberg",
+            "iceberg_dynamodb"
+          ]
         },
-        "ontology_opt_in": { "type": "boolean" },
+        "ontology_opt_in": {
+          "type": "boolean"
+        },
         "ontology_use_cases": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "cost_attribution": {
           "type": "object",
-          "required": ["project", "environment", "cost_center", "owner"],
+          "required": [
+            "project",
+            "environment",
+            "cost_center",
+            "owner"
+          ],
           "additionalProperties": false,
           "properties": {
             "project": {
@@ -209,13 +288,23 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "enum": ["terraform", "cdk_python", "cdk_typescript", "cloudformation"]
+            "enum": [
+              "terraform",
+              "cdk_python",
+              "cdk_typescript",
+              "cloudformation"
+            ]
           },
           "description": "IaC output formats explicitly selected by the human before any iac-agent starts."
         },
         "iac_target_framework": {
           "type": "string",
-          "enum": ["terraform", "cdk_python", "cdk_typescript", "cloudformation"],
+          "enum": [
+            "terraform",
+            "cdk_python",
+            "cdk_typescript",
+            "cloudformation"
+          ],
           "description": "Backward-compatible single-format answer. New workflows should record iac_target_frameworks."
         },
         "deployment_target_products": {
@@ -224,25 +313,42 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "enum": ["s3", "iceberg", "glue", "lakeformation", "snowflake"]
+            "enum": [
+              "s3",
+              "iceberg",
+              "glue",
+              "lakeformation",
+              "snowflake"
+            ]
           },
           "description": "Data products and platform services explicitly confirmed by the human from the requirements-auditor inventory."
         },
         "iac_tbac_principals": {
           "type": "array",
-          "description": "Lake Formation tag-based grants, named by the human. Never defaulted, and never silently set to the current IAM caller — an empty list is a blocking issue, not permission to guess.",
+          "description": "Lake Formation tag-based grants, named by the human. Never defaulted, and never silently set to the current IAM caller \u2014 an empty list is a blocking issue, not permission to guess.",
           "items": {
             "type": "object",
-            "required": ["role_arn", "allowed_classifications"],
+            "required": [
+              "role_arn",
+              "allowed_classifications"
+            ],
             "additionalProperties": false,
             "properties": {
-              "role_arn": { "type": "string" },
+              "role_arn": {
+                "type": "string"
+              },
               "allowed_classifications": {
                 "type": "array",
                 "minItems": 1,
                 "items": {
                   "type": "string",
-                  "enum": ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"]
+                  "enum": [
+                    "NONE",
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH",
+                    "CRITICAL"
+                  ]
                 }
               }
             }
@@ -255,7 +361,9 @@
         },
         "notes": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Anything else the human said that a downstream agent should not lose"
         },
         "contract_overrides": {
@@ -266,18 +374,36 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "bronze": { "$ref": "#/$defs/contract_zone_override" },
-                "silver": { "$ref": "#/$defs/contract_zone_override" },
-                "gold": { "$ref": "#/$defs/contract_zone_override" }
+                "bronze": {
+                  "$ref": "#/$defs/contract_zone_override"
+                },
+                "silver": {
+                  "$ref": "#/$defs/contract_zone_override"
+                },
+                "gold": {
+                  "$ref": "#/$defs/contract_zone_override"
+                }
               }
             },
             "controls": {
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "pii_detection_required": { "type": "boolean" },
-                "encryption_at_rest": { "type": "string", "enum": ["kms"] },
-                "encryption_in_transit": { "type": "string", "enum": ["tls"] }
+                "pii_detection_required": {
+                  "type": "boolean"
+                },
+                "encryption_at_rest": {
+                  "type": "string",
+                  "enum": [
+                    "kms"
+                  ]
+                },
+                "encryption_in_transit": {
+                  "type": "string",
+                  "enum": [
+                    "tls"
+                  ]
+                }
               }
             }
           },
@@ -290,17 +416,86 @@
       "description": "Append-only record of completed phases. A sub-agent validates these checksums before trusting upstream artifacts.",
       "items": {
         "type": "object",
-        "required": ["phase", "agent", "status"],
+        "required": [
+          "phase",
+          "agent",
+          "status"
+        ],
         "additionalProperties": false,
         "properties": {
-          "phase": { "type": "number" },
+          "phase": {
+            "type": "number"
+          },
           "agent": {
             "type": "string",
-            "enum": ["data_onboarding", "metadata", "transformation", "quality", "dag", "ontology", "orchestrator"]
+            "enum": [
+              "data_onboarding",
+              "metadata",
+              "transformation",
+              "quality",
+              "dag",
+              "ontology",
+              "orchestrator"
+            ]
           },
-          "output_hash": { "$ref": "#/$defs/short_hash" },
-          "status": { "type": "string", "enum": ["success", "failed", "partial"] },
-          "completed_at": { "type": "string", "format": "date-time" }
+          "output_hash": {
+            "$ref": "#/$defs/short_hash"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failed",
+              "partial"
+            ]
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "selected_skills": {
+      "type": "array",
+      "description": "Skills chosen by shared/skills/stack_resolver.py from confirmed answers at end of Phase 2; human-confirmed.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason",
+          "consumers",
+          "active"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "consumers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phase": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "requires_mcp": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "active": {
+            "type": "boolean"
+          }
         }
       }
     }
@@ -315,8 +510,19 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "mutability": { "type": "string", "enum": ["immutable", "updatable"] },
-        "required_format": { "type": "string", "enum": ["iceberg"] },
+        "mutability": {
+          "type": "string",
+          "enum": [
+            "immutable",
+            "updatable"
+          ]
+        },
+        "required_format": {
+          "type": "string",
+          "enum": [
+            "iceberg"
+          ]
+        },
         "minimum_quality_threshold": {
           "type": "number",
           "minimum": 0,
@@ -327,7 +533,13 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "enum": ["csv", "parquet", "json", "avro", "orc"]
+            "enum": [
+              "csv",
+              "parquet",
+              "json",
+              "avro",
+              "orc"
+            ]
           }
         }
       }

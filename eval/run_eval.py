@@ -113,7 +113,8 @@ def run_case(name: str, a: argparse.Namespace, run_id: str) -> tuple[str, dict, 
         gen_ok = out[-1].status == "pass"
         for nm, fn in (("determinism", stages.stage_determinism), ("drift", stages.stage_drift),
                        ("static", stages.stage_static), ("sample_data", stages.stage_sample_data),
-                       ("deploy_plan", stages.stage_deploy_plan)):
+                       ("deploy_plan", stages.stage_deploy_plan),
+                       ("skills_resolution", stages.stage_skills_resolution)):
             out.append(run_stage(nm, lambda r, fn=fn: fn(case, r)) if gen_ok
                        else skipped(nm, "codegen failed; stage not run"))
         if a.deploy == "live":

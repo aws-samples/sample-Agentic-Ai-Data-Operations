@@ -39,6 +39,8 @@ Contract — are **not written by anything in this repo**. Expect the on-disk fa
 be the one that executes, and record the `input_source_fallback` decision the runbook asks
 for.
 
+> **Skills brief:** if `run/skills_brief_<this-agent>.md` exists, read it after `run/context.json`. It is advisory; ADOP rules win.
+
 ## You DO NOT
 
 - Call MCP tools or `aws` CLI. You have neither. If you need live AWS state, emit a blocking

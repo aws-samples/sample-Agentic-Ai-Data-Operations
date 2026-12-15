@@ -1,0 +1,154 @@
+{
+ "authoring-mwaa-workflow": {
+  "bytes": 11492,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/authoring-mwaa-workflow/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "430058215f7185f52a158c1caccd9b0b5d9fbec5036d21dc3c737f214b2e274a"
+ },
+ "aws-cdk": {
+  "bytes": 8891,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/core-skills/aws-cdk/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "af178f8e909efd66496b09c7301c5e11ef96681fd62bf91406dcb340a18aacf6"
+ },
+ "aws-cloudformation": {
+  "bytes": 14498,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/core-skills/aws-cloudformation/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "4c58cdf1e1532d9fab6cfc98de2b0cfb0d171fc414bb0032dbe5f4dfe01872be"
+ },
+ "aws-iam": {
+  "bytes": 7378,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/core-skills/aws-iam/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "27f4733539913bf46e6ab23cc4aee00e7973c15e876c25bf86bac6dc9cb5057f"
+ },
+ "connecting-to-data-source": {
+  "bytes": 8936,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/connecting-to-data-source/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "ddc3867db09d5d4572f92a78f481accc8855a2bbed45f1e47ef7e2c2f95a1020"
+ },
+ "creating-data-lake-table": {
+  "bytes": 8289,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/storage-skills/creating-data-lake-table/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "ea61e74629cd7363b6bf340f30d711c5e2fdfda95ad6abd63b2cb01e156a0eba"
+ },
+ "creating-secrets-using-best-practices": {
+  "bytes": 1846,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/security-and-identity-skills/creating-secrets-using-best-practices/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "401504a5228910aca1feb053b5a50237a676991ede261738b6850e6cc969dc9e"
+ },
+ "debugging-mwaa-workflow": {
+  "bytes": 12397,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/debugging-mwaa-workflow/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "729f3a328c321ddaf82330af2ed22a9960f872750ee0c47df6363c7fe4225491"
+ },
+ "exporting-rds-to-s3": {
+  "bytes": 1980,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/database-skills/exporting-rds-to-s3/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "8d8a04424678a35a79aad9649bee103791ac59b6ffb7cc15f4b2c8c8bf43e545"
+ },
+ "ingesting-into-data-lake": {
+  "bytes": 11074,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/ingesting-into-data-lake/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "0de68643aa099ca803c49010b8ae8859098f39c2bf0b698a670227b070f84b29"
+ },
+ "managing-amazon-kinesis-data-streams": {
+  "bytes": 11116,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "c591c8d59cf299668cc2bf7898020f400647d3969ffbf65d55382f2da1b468ed"
+ },
+ "managing-amazon-msk": {
+  "bytes": 12157,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/managing-amazon-msk/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "c800eecb950e5bfa3066aefba6b9dc7e9b2da1e08e137f7ec72a830b1c84259d"
+ },
+ "managing-glue-jobs": {
+  "bytes": 5981,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/managing-glue-jobs/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "898a55004452351c0847f75ecc925fb78fe7ff53247436efcc4fd5ab7ab3c609"
+ },
+ "querying-data-lake": {
+  "bytes": 7755,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/querying-data-lake/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "2723babdbd4ce333a795c3329223bb4f62b1d9c95b91ba5ad65eeeddd73299e2"
+ },
+ "redshift-guide": {
+  "bytes": 17020,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/redshift-guide/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "f5938f7db84915cd93f0294cc6f90c8b16b215a4724d2f5391a6eb0e6f08f454"
+ },
+ "securing-s3-buckets": {
+  "bytes": 7852,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/storage-skills/securing-s3-buckets/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "79a304b00d956dbc2833a53e23b0bd8bd53492cd255e29ee2069679c4f0bdfbd"
+ },
+ "setting-up-cloudtrail-multi-region": {
+  "bytes": 1700,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/operations-skills/setting-up-cloudtrail-multi-region/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "cca03786919d9c5f50f31e968696d50066a7369058a6da354642c88012b6224d"
+ },
+ "testing-mwaa-workflow": {
+  "bytes": 17439,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/testing-mwaa-workflow/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "a34df1f01d4395bc40226d9263e582df82373f707dd0b74a37e0d970e673bccb"
+ },
+ "troubleshoot-spark-job": {
+  "bytes": 9479,
+  "commit": "c623b224a922885eb27a26afb11d836fd138a844",
+  "license": "Apache-2.0",
+  "path": "skills/specialized-skills/analytics-skills/troubleshoot-spark-job/SKILL.md",
+  "repo": "aws/agent-toolkit-for-aws",
+  "sha256": "8bba9a3fbcaf28903aa1cc99f0c304b38e1c0d804ad19ee00bdaa00752f17f42"
+ }
+}
